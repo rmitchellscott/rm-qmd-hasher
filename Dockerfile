@@ -26,7 +26,7 @@ RUN git clone https://github.com/asivery/qmldiff.git qmldiff && \
 WORKDIR /build/qmldiff
 RUN cargo build --release --bin qmldiff
 
-FROM --platform=$BUILDPLATFORM golang:1.23-alpine AS backend-builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS backend-builder
 
 COPY --from=xx / /
 
@@ -58,7 +58,7 @@ RUN CGO_ENABLED=0 xx-go build -trimpath \
     . && \
     xx-verify rm-qmd-hasher
 
-FROM alpine:3.20
+FROM alpine:3.24
 
 RUN apk add --no-cache ca-certificates tzdata libgcc
 

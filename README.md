@@ -11,7 +11,7 @@ This tool allows you to:
 
 ## Requirements
 
-- Go 1.23+
+- Go 1.24+
 - Node.js 20+
 - Rust/Cargo (for building qmldiff)
 - Device-specific hashtables in the `hashtables/` directory
