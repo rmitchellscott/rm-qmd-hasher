@@ -20,6 +20,8 @@ import (
 	"github.com/rmitchellscott/rm-qmd-hasher/pkg/gcdcache"
 )
 
+const maxUploadBytes = 10 << 20
+
 type APIHandler struct {
 	qmldiffService *qmldiff.Service
 	gcdCache       *gcdcache.Service
@@ -35,7 +37,8 @@ func NewAPIHandler(qmldiffService *qmldiff.Service, gcdCache *gcdcache.Service, 
 }
 
 func (h *APIHandler) Hash(w http.ResponseWriter, r *http.Request) {
-	if err := r.ParseMultipartForm(100 << 20); err != nil {
+	r.Body = http.MaxBytesReader(w, r.Body, maxUploadBytes)
+	if err := r.ParseMultipartForm(maxUploadBytes); err != nil {
 		logging.Error(logging.ComponentHandler, "Failed to parse multipart form: %v", err)
 		writeJSONError(w, http.StatusBadRequest, "Failed to parse form data")
 		return
